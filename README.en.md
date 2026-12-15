@@ -1,7 +1,7 @@
-# matrix-rain-saver
+# matrix-rain
 
-**Matrix rain as an X11 screensaver and a real screen locker — with headlines the
-rain decodes on the fly.**
+**Matrix rain as a screensaver for Windows, macOS and Android — with real
+headlines the rain decodes on the fly.**
 
 [Русская версия →](README.md) · [Install & configure →](docs/INSTALL.en.md) ·
 [Architecture →](ARCHITECTURE.md)
@@ -23,56 +23,45 @@ GPGPU pipeline (rain, bloom, palette, MSDF glyphs) from WebGL/regl to Python +
 moderngl (OpenGL 3.3 core). The text reveal logic is inspired by
 [meanwhile](https://github.com/tomdavenport/meanwhile).
 
-Everything runs **offline**: no process in this project ever touches the network.
+Headlines come from RSS (e.g. BBC World, Lenta.ru) and local sources — that
+needs an internet connection; without one, the saver runs on built-in phrases.
+
+**This is a decorative screensaver, not a security tool.** It does not prompt
+for a password or lock you out — actual screen security is handled by your
+OS's own lock mechanism everywhere (see [Other platforms](#other-platforms)
+below). The original Linux project this version was forked from included a
+full locker built on `xsecurelock` + PAM — that part was not carried over and
+was dropped when this fork moved to a cross-platform renderer.
 
 ## Features
 
-- **One continuous world across all monitors.** Rain streams cross screen borders
-  freely: every renderer process deterministically simulates the whole world from a
-  shared time base and draws only its own crop. Any number of monitors (auto-detected
-  via RandR), mixed orientations included.
 - **Headlines from any SQLite database.** Point it at a file, name the columns, and
   the saver shows recent rows from the last N hours, re-reading once an hour. No
   database? It runs on built-in phrases.
-- **A real locker** built on [xsecurelock](https://github.com/google/xsecurelock):
-  input grabs, crash resistance and **system password verification through PAM** —
-  with our looks: full-screen rain and a `SYSTEM FAILURE` dialog.
 - **Careful typography.** Long headlines are split into two balanced lines at a word
-  boundary; a phrase never breaks across monitors and never appears on a part of the
-  screen the rain has not covered yet.
+  boundary.
 - **Film-grade bloom** — highpass → blur pyramid → composite; palettes
   (classic-green, amber, ice-blue, red or your own) and dozens of settings in a
   single commented TOML file.
 - **The typeface is yours to redraw**: glyphs are defined as axial skeletons in a
   plain Python file, and rebuilding the atlas is one command.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/rain.jpg" alt="Rain with phrases"></td>
-<td width="50%"><img src="docs/lock-dialog.jpg" alt="Locker dialog"></td>
-</tr>
-<tr>
-<td align="center"><sub>Saver: phrases emerging from the rain</sub></td>
-<td align="center"><sub>Locker: password entry, rain frozen</sub></td>
-</tr>
-</table>
+<img src="docs/rain.jpg" alt="Rain with phrases" width="50%">
 
 ## Requirements
 
 | | |
 |---|---|
-| OS | Linux + **X11** (any WM; developed on DWM). **Wayland is not supported** |
-| GPU | OpenGL 3.3+ — any Mesa/NVIDIA driver from this decade will do |
-| Python | 3.11+ |
-| Build tools | `cmake`, `g++`, `make`, `curl`, `git` — to build msdfgen (atlas generator) |
-| Locker | `xsecurelock` + `xss-lock` from your distribution's repositories |
+| OS | Windows 10+, macOS, Android — see [Other platforms](#other-platforms) |
+| GPU | OpenGL 3.3+ |
+| Python (building from source) | 3.11+ |
+| Atlas build tools | `cmake`, `g++`, `make`, `curl`, `git` — to build msdfgen |
 
 ## Other platforms
 
-The full locker (xsecurelock + PAM, real system password) is Linux/X11-only. On
-Windows, macOS and Android, the matrix rain itself is available as a
-screensaver/standalone app; screen security there is handled by the OS's own
-lock mechanism, not custom code.
+The matrix rain is available as a screensaver/standalone app; screen security
+everywhere is handled by the OS's own lock mechanism, not custom code — none of
+the platforms below have a password or lock built into the project itself.
 
 | Platform | What it is | Download |
 |---|---|---|
@@ -105,44 +94,6 @@ For details, including a manual install and idle auto-locking, see
 .venv/bin/python -m matrixrain --geometry 1920x1080+0+0
 ```
 
-### The locker
-
-One-time setup:
-
-```sh
-sudo apt install xsecurelock xss-lock
-sudo install -m 644 xsecurelock/pam.d/xsecurelock /etc/pam.d/xsecurelock
-```
-
-Usage:
-
-```sh
-bin/matrix-lock            # lock now
-bin/matrix-lock --daemon   # prints the xss-lock command for idle auto-locking
-```
-
-While the screen is locked, the rain keeps running. **The password dialog appears as
-soon as you start typing your password** — the first letter or digit you press opens
-the dialog and becomes the first character of the password. Moving the mouse does not
-open it (the rain simply continues), and `Esc` closes a dialog that is already open.
-While the dialog is up, the rain freezes on every monitor.
-
-<details>
-<summary>Why this, and not "press Esc"</summary>
-
-xsecurelock starts the auth module on **any** input, but forwards the waking
-keystroke to it only if that keystroke is **printable**. That is xsecurelock's own
-safeguard (see `auth_child.c`, function `ContainsNonControl`): control keys — `Esc`
-included — are always discarded, and mouse movement produces no characters at all.
-So "open the dialog on Esc" is technically impossible on xsecurelock: that `Esc`
-never reaches the module. Opening on the first printable key is reliable and, as a
-bonus, does not lose the first character of the password.
-</details>
-
-Unlocking uses your **system password**: the stock `authproto_pam` helper performs
-the check, our code never handles the password itself (and wipes its buffer after
-use). A wrong password flashes the frame red.
-
 ## Where the headlines come from
 
 By default (`[feed] db = ""`) there is no database and the built-in phrases are
@@ -166,8 +117,8 @@ No database ships with this project — the data source is entirely yours.
 ## Configuration
 
 Every setting is documented inline in [config/default.toml](config/default.toml):
-palettes, rain speed and density, glyph size, text reveal timings, bloom, locker
-behaviour, and per-monitor overrides.
+palettes, rain speed and density, glyph size, text reveal timings, bloom, and
+per-monitor overrides.
 
 Copy the file and change only the keys you need:
 
@@ -193,22 +144,18 @@ coordinates in a unit square. After editing:
 
 ## Limitations
 
-- **Wayland is not supported** — the project is built entirely on X11 (RandR,
-  override-redirect windows, GLX). Porting it would require a separate window layer.
-- **Switching to another TTY** (`Ctrl+Alt+F2`) is a trait shared by all X11 lockers:
-  the locker itself does not block it. It grants no access to your unlocked session
-  (other TTYs require a login), but if you want it forbidden outright, enable
-  `DontVTSwitch` in your Xorg configuration.
-- No user-space locker is truly unbreakable: a user with root on the machine can do
-  anything. This is true of every screen locker.
+- **No screen security on any platform** — this is a decorative screensaver, not
+  a security tool. Actual locking is the OS's job.
+- **A true native `.saver` on macOS is not possible** with this stack: the
+  `legacyScreenSaver.appex` sandbox blocks spawning a Python subprocess. Instead,
+  the app is launched on idle via `launchd` (idle-watcher).
 - There is no automated test suite in the repository — verification was done by hand.
 
 ## How it works
 
-A detailed walkthrough lives in [ARCHITECTURE.md](ARCHITECTURE.md) (in Russian): the
-render frame graph and every shader, process synchronisation via flock and file
-flags, the PAM wire protocol, MSDF atlas generation, and why the locker dialog is
-drawn as a child of the saver window (spoiler: the compositor).
+A detailed walkthrough of the original Linux/X11 version this fork was based on
+lives in [ARCHITECTURE.md](ARCHITECTURE.md) (in Russian): the render frame graph
+and every shader, MSDF atlas generation.
 
 ## License
 
@@ -230,7 +177,7 @@ for commercial use.
   owner of this version: requirements, direction, design decisions, acceptance,
   the Windows/macOS/Android ports.
 - **Claude** (Anthropic) — implementation: the render pipeline port, window layer,
-  Cyrillic atlas generator, locker and documentation.
+  Cyrillic atlas generator and documentation.
 
 ## Acknowledgements
 
