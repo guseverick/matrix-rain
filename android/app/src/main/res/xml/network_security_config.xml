@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- targetSdk 28+ blocks cleartext (plain http://) by default. The optional
+     relay (see HeadlineFetcher.kt) is reached over plain http:// on purpose
+     (personal server, static bearer token, not TLS-fronted) — scope the
+     exception to just that host rather than allowing cleartext app-wide. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.9.178.92</domain>
+    </domain-config>
+</network-security-config>

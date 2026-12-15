@@ -1,0 +1,21 @@
+<resources>
+    <style name="FullscreenTheme" parent="android:Theme.Black.NoTitleBar.Fullscreen">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <!-- SettingsActivity needs its own non-fullscreen theme: windowFullscreen
+         windows don't get IME adjustResize, so with FullscreenTheme the
+         keyboard would just cover the quotes EditText/Save button instead of
+         the layout resizing to make room. -->
+    <style name="SettingsTheme" parent="android:Theme.Black.NoTitleBar">
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <style name="SettingsLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#AAAAAA</item>
+        <item name="android:paddingTop">16dp</item>
+    </style>
+</resources>

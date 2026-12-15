@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Headline fetch (RSS + optional Telegram-relay) — see HeadlineFetcher.kt. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- 3.2, not just 3.0: the renderer's FBOs use GL_RGBA16F, which is only
+         guaranteed core-color-renderable on ES 3.2 (or 3.0/3.1 + the
+         EXT_color_buffer_half_float extension, which isn't checked for) —
+         both real test devices (S7, S25 Ultra) report 3.2, so requiring it
+         up front avoids a silent black-screen install on an ES 3.0/3.1-only
+         device instead of a store-level filter. -->
+    <uses-feature android:glEsVersion="0x00030002" android:required="true" />
+
+    <application
+        android:label="Matrix Rain"
+        android:theme="@style/FullscreenTheme"
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:theme="@style/SettingsTheme"
+            android:windowSoftInputMode="adjustResize"
+            android:label="Matrix Rain — настройки" />
+
+        <service
+            android:name=".MatrixDreamService"
+            android:exported="true"
+            android:label="Matrix Rain"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

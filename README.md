@@ -67,11 +67,23 @@ core). Логика проявления текста вдохновлена
 | Сборка | `cmake`, `g++`, `make`, `curl`, `git` — для msdfgen (генератор атласа) |
 | Локер | `xsecurelock` + `xss-lock` из репозиториев дистрибутива |
 
+## Другие платформы
+
+Полный локер (xsecurelock + PAM, системный пароль) — только для Linux/X11. На
+Windows, macOS и Android доступен сам матричный дождь как скринсейвер/приложение;
+безопасность экрана там обеспечивает штатный механизм ОС, не кастомный код.
+
+| Платформа | Что это | Скачать |
+|---|---|---|
+| Windows | `.scr`-скринсейвер + инсталлятор (Inno Setup); интегрируется со штатной блокировкой экрана Windows | [MatrixRainSetup.exe](https://github.com/guseverick/matrix-rain/releases/latest) |
+| macOS | Отдельное приложение, запускается по простою через `launchd` | [MatrixRain.dmg](https://github.com/guseverick/matrix-rain/releases/latest) |
+| Android | APK (debug-сборка) | [MatrixRain-debug.apk](https://github.com/guseverick/matrix-rain/releases/latest) |
+
 ## Установка
 
 ```sh
-git clone https://github.com/HelpFreedom/matrix-rain-saver.git
-cd matrix-rain-saver
+git clone https://github.com/guseverick/matrix-rain.git
+cd matrix-rain
 ./install.sh
 ```
 
@@ -214,7 +226,16 @@ cp config/default.toml ~/.config/matrix-rain/config.toml
 
 ## Авторы
 
-- **Black Triangle** ([@HelpFreedom](https://github.com/HelpFreedom)) — автор и
-  владелец проекта: постановка задачи, направление, дизайн-решения, приёмка.
+- **Erick Gusev** ([@guseverick](https://github.com/guseverick)) — автор и
+  владелец этой версии: постановка задачи, направление, дизайн-решения, приёмка,
+  порт на Windows/macOS/Android.
 - **Claude** (Anthropic) — реализация: порт рендер-пайплайна, оконный слой,
   генератор кириллического атласа, локер и документация.
+
+## Благодарности
+
+Изначальная идея проекта и дизайн кириллического алфавита в стиле Matrix-Code —
+от [Black Triangle](https://github.com/HelpFreedom) (оригинальный
+[matrix-rain-saver](https://github.com/HelpFreedom/matrix-rain-saver)). Эта версия —
+самостоятельный форк: кросс-платформенные порты и дальнейшая разработка велись
+независимо.

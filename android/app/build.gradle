@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'org.blacktriangle.matrixrain'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "org.blacktriangle.matrixrain"
+        // Galaxy S7 (SM-G930F) ships Android 8.0 / API 26 — confirmed via adb,
+        // real device, not a guess. GLES 3.2 on that device too, so the
+        // desktop (GL 330 core) shaders port with minimal changes rather than
+        // needing the GLES2 attribute/varying/texture2D fallback.
+        minSdk 26
+        targetSdk 34
+        versionCode 2
+        versionName "2.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "MatrixRain-${variant.buildType.name}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation "androidx.work:work-runtime-ktx:2.9.0"
+}

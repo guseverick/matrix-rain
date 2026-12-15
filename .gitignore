@@ -1,6 +1,11 @@
 # Виртуальное окружение и сборка (создаются install.sh)
 .venv
 build
+dist
+.gradle
+*.dmg
+*.exe
+*.apk
 
 # Python
 __pycache__/
@@ -20,3 +25,4 @@ __pycache__/
 /shots
 *.log
 .claude
+local.properties

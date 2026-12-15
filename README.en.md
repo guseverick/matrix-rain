@@ -67,11 +67,24 @@ Everything runs **offline**: no process in this project ever touches the network
 | Build tools | `cmake`, `g++`, `make`, `curl`, `git` — to build msdfgen (atlas generator) |
 | Locker | `xsecurelock` + `xss-lock` from your distribution's repositories |
 
+## Other platforms
+
+The full locker (xsecurelock + PAM, real system password) is Linux/X11-only. On
+Windows, macOS and Android, the matrix rain itself is available as a
+screensaver/standalone app; screen security there is handled by the OS's own
+lock mechanism, not custom code.
+
+| Platform | What it is | Download |
+|---|---|---|
+| Windows | `.scr` screensaver + installer (Inno Setup); hooks into Windows' native screen lock | [MatrixRainSetup.exe](https://github.com/guseverick/matrix-rain/releases/latest) |
+| macOS | Standalone app, triggered on idle via `launchd` | [MatrixRain.dmg](https://github.com/guseverick/matrix-rain/releases/latest) |
+| Android | APK (debug build) | [MatrixRain-debug.apk](https://github.com/guseverick/matrix-rain/releases/latest) |
+
 ## Installation
 
 ```sh
-git clone https://github.com/HelpFreedom/matrix-rain-saver.git
-cd matrix-rain-saver
+git clone https://github.com/guseverick/matrix-rain.git
+cd matrix-rain
 ./install.sh
 ```
 
@@ -213,7 +226,16 @@ for commercial use.
 
 ## Authors
 
-- **Black Triangle** ([@HelpFreedom](https://github.com/HelpFreedom)) — author and
-  project owner: requirements, direction, design decisions, acceptance.
+- **Erick Gusev** ([@guseverick](https://github.com/guseverick)) — author and
+  owner of this version: requirements, direction, design decisions, acceptance,
+  the Windows/macOS/Android ports.
 - **Claude** (Anthropic) — implementation: the render pipeline port, window layer,
   Cyrillic atlas generator, locker and documentation.
+
+## Acknowledgements
+
+The original project idea and the Matrix-Code-style Cyrillic typeface design
+are from [Black Triangle](https://github.com/HelpFreedom) (original
+[matrix-rain-saver](https://github.com/HelpFreedom/matrix-rain-saver)). This
+version is an independent fork — the cross-platform ports and further
+development happened separately.

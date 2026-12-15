@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Matrix Rain — настройки"
+            android:textColor="#7BF56D"
+            android:textSize="20sp"
+            android:paddingBottom="16dp" />
+
+        <TextView style="@style/SettingsLabel" android:text="Направление дождя" />
+        <Spinner
+            android:id="@+id/spinnerDirection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView style="@style/SettingsLabel" android:text="Скорость" />
+        <SeekBar
+            android:id="@+id/seekSpeed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="190" />
+
+        <TextView style="@style/SettingsLabel" android:text="Размер шрифта (px)" />
+        <SeekBar
+            android:id="@+id/seekCellSize"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="38" />
+
+        <TextView style="@style/SettingsLabel" android:text="Палитра" />
+        <Spinner
+            android:id="@+id/spinnerPalette"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:id="@+id/groupRainColorManual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp">
+
+            <TextView style="@style/SettingsLabel" android:text="Свой цвет дождя (палитра = custom)" />
+
+            <org.blacktriangle.matrixrain.ColorWheelView
+                android:id="@+id/colorWheelRain"
+                android:layout_width="220dp"
+                android:layout_height="220dp"
+                android:layout_gravity="center_horizontal" />
+
+            <TextView style="@style/SettingsLabel" android:text="Яркость" />
+            <SeekBar
+                android:id="@+id/seekBrightnessRain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="8dp">
+
+                <View
+                    android:id="@+id/swatchRainColor"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="#B0FA9E" />
+
+                <EditText
+                    android:id="@+id/editRainColor"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:hint="#RRGGBB"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="#7BF56D"
+                    android:textColorHint="#666666"
+                    android:background="#111111" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/SettingsLabel" android:text="Bloom (свечение)" />
+        <SeekBar
+            android:id="@+id/seekBloom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100" />
+
+        <TextView style="@style/SettingsLabel" android:text="Цвет проявляющегося текста" />
+        <Spinner
+            android:id="@+id/spinnerTextColorMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:id="@+id/groupTextColorManual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp">
+
+            <org.blacktriangle.matrixrain.ColorWheelView
+                android:id="@+id/colorWheel"
+                android:layout_width="220dp"
+                android:layout_height="220dp"
+                android:layout_gravity="center_horizontal" />
+
+            <TextView style="@style/SettingsLabel" android:text="Яркость" />
+            <SeekBar
+                android:id="@+id/seekBrightness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="8dp">
+
+                <View
+                    android:id="@+id/swatchTextColor"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="#D96B0D" />
+
+                <EditText
+                    android:id="@+id/editTextColor"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:hint="#RRGGBB"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="#7BF56D"
+                    android:textColorHint="#666666"
+                    android:background="#111111" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView style="@style/SettingsLabel" android:text="Цитаты (по одной на строку)" />
+        <EditText
+            android:id="@+id/editQuotes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minLines="6"
+            android:gravity="top|start"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:textColor="#7BF56D"
+            android:textColorHint="#666666"
+            android:background="#111111" />
+
+        <TextView style="@style/SettingsLabel" android:text="Заголовки RSS (по одной ссылке на строку)" />
+        <EditText
+            android:id="@+id/editRssFeeds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minLines="2"
+            android:gravity="top|start"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:textColor="#7BF56D"
+            android:textColorHint="#666666"
+            android:background="#111111" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingTop="8dp">
+
+            <CheckBox
+                android:id="@+id/checkHeadlinesAutoUpdate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Автообновление заголовков (раз в 30 мин)"
+                android:textColor="#7BF56D" />
+        </LinearLayout>
+
+        <TextView style="@style/SettingsLabel" android:text="Сервер-ретранслятор (необязательно)" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Оставь пустым, если не настраивал сам — по умолчанию выключено, даже если приложением поделились с кем-то ещё."
+            android:textColor="#666666"
+            android:textSize="12sp"
+            android:paddingBottom="6dp" />
+        <EditText
+            android:id="@+id/editRelayUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="https://..."
+            android:inputType="textUri"
+            android:maxLines="1"
+            android:textColor="#7BF56D"
+            android:textColorHint="#666666"
+            android:background="#111111" />
+        <EditText
+            android:id="@+id/editRelayPassphrase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Пароль доступа"
+            android:inputType="textPassword"
+            android:maxLines="1"
+            android:layout_marginTop="6dp"
+            android:textColor="#7BF56D"
+            android:textColorHint="#666666"
+            android:background="#111111" />
+        <EditText
+            android:id="@+id/editRelayChannels"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Telegram-каналы, по одному на строку, без @"
+            android:minLines="2"
+            android:gravity="top|start"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:layout_marginTop="6dp"
+            android:textColor="#7BF56D"
+            android:textColorHint="#666666"
+            android:background="#111111" />
+
+        <Button
+            android:id="@+id/buttonSave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:text="Сохранить и вернуться" />
+
+        <Button
+            android:id="@+id/buttonInstallScreensaver"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:text="Установить как заставку" />
+
+    </LinearLayout>
+</ScrollView>
